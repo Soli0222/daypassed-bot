@@ -146,19 +146,25 @@ func TestFormatNoteText(t *testing.T) {
 	}
 }
 
-func TestLoadConfig(t *testing.T) {
-	// Helper to set all required env vars
-	setAllEnvs := func(t *testing.T) {
-		t.Helper()
-		t.Setenv("SPECIFIC_DATE", "2023-04-07")
-		t.Setenv("MK_TOKEN", "test-token")
-		t.Setenv("MISSKEY_HOST", "mi.example.com")
-		t.Setenv("CUSTOM_TEXT", "テスト")
-		t.Setenv("TZ", "Asia/Tokyo")
-	}
+func setConfigEnvs(t *testing.T) {
+	t.Helper()
+	t.Setenv("SPECIFIC_DATE", "2023-04-07")
+	t.Setenv("MK_TOKEN", "test-token")
+	t.Setenv("MISSKEY_HOST", "mi.example.com")
+	t.Setenv("CUSTOM_TEXT", "テスト")
+	t.Setenv("TZ", "Asia/Tokyo")
+}
 
+func unsetConfigEnv(t *testing.T, name string) {
+	t.Helper()
+	if err := os.Unsetenv(name); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestLoadConfig(t *testing.T) {
 	t.Run("all env vars set", func(t *testing.T) {
-		setAllEnvs(t)
+		setConfigEnvs(t)
 
 		cfg, err := loadConfig()
 		if err != nil {
@@ -182,49 +188,20 @@ func TestLoadConfig(t *testing.T) {
 		}
 	})
 
-	t.Run("SPECIFIC_DATE not set", func(t *testing.T) {
-		setAllEnvs(t)
-		os.Unsetenv("SPECIFIC_DATE")
+	for _, name := range []string{"SPECIFIC_DATE", "MK_TOKEN", "MISSKEY_HOST", "CUSTOM_TEXT"} {
+		t.Run(name+" not set", func(t *testing.T) {
+			setConfigEnvs(t)
+			unsetConfigEnv(t, name)
 
-		_, err := loadConfig()
-		if err == nil {
-			t.Fatal("expected error, got nil")
-		}
-	})
-
-	t.Run("MK_TOKEN not set", func(t *testing.T) {
-		setAllEnvs(t)
-		os.Unsetenv("MK_TOKEN")
-
-		_, err := loadConfig()
-		if err == nil {
-			t.Fatal("expected error, got nil")
-		}
-	})
-
-	t.Run("MISSKEY_HOST not set", func(t *testing.T) {
-		setAllEnvs(t)
-		os.Unsetenv("MISSKEY_HOST")
-
-		_, err := loadConfig()
-		if err == nil {
-			t.Fatal("expected error, got nil")
-		}
-	})
-
-	t.Run("CUSTOM_TEXT not set", func(t *testing.T) {
-		setAllEnvs(t)
-		os.Unsetenv("CUSTOM_TEXT")
-
-		_, err := loadConfig()
-		if err == nil {
-			t.Fatal("expected error, got nil")
-		}
-	})
+			if _, err := loadConfig(); err == nil {
+				t.Fatal("expected error, got nil")
+			}
+		})
+	}
 
 	t.Run("TZ not set defaults to Asia/Tokyo", func(t *testing.T) {
-		setAllEnvs(t)
-		os.Unsetenv("TZ")
+		setConfigEnvs(t)
+		unsetConfigEnv(t, "TZ")
 
 		cfg, err := loadConfig()
 		if err != nil {
@@ -236,7 +213,7 @@ func TestLoadConfig(t *testing.T) {
 	})
 
 	t.Run("invalid date format", func(t *testing.T) {
-		setAllEnvs(t)
+		setConfigEnvs(t)
 		t.Setenv("SPECIFIC_DATE", "04-07-2023")
 
 		_, err := loadConfig()
@@ -246,7 +223,7 @@ func TestLoadConfig(t *testing.T) {
 	})
 
 	t.Run("invalid timezone", func(t *testing.T) {
-		setAllEnvs(t)
+		setConfigEnvs(t)
 		t.Setenv("TZ", "Invalid/Timezone")
 
 		_, err := loadConfig()
@@ -256,7 +233,7 @@ func TestLoadConfig(t *testing.T) {
 	})
 
 	t.Run("localhost host uses http", func(t *testing.T) {
-		setAllEnvs(t)
+		setConfigEnvs(t)
 		t.Setenv("MISSKEY_HOST", "localhost:3000")
 
 		cfg, err := loadConfig()

@@ -48,5 +48,11 @@ Icon
 /dist/
 
 # Environment
-.env
-.envrc
+.env*
+!.env.example
+!.env.*.example
+
+# Generated output
+/build/
+/coverage/
+/.cache/
