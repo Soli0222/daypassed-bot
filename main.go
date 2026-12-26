@@ -1,3 +1,4 @@
+// Command daypassed-bot posts a day count to Misskey and exits.
 package main
 
 import (
@@ -149,7 +150,7 @@ func main() {
 		slog.Error(fmt.Sprintf("Error sending request to Misskey API (%s): %v", cfg.misskeyAPIURL, err))
 		os.Exit(1)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {

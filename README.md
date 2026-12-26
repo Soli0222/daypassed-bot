@@ -110,6 +110,17 @@ GitHub Actions (`.github/workflows/docker.yaml`) により、以下の処理が�
 
 ## 開発
 
+### 外部認証なしのローカル QA
+
+リポジトリルートで `go.mod` に記載の Go を使います。投稿の疎通には実サービスが必要です。ローカル QA では投稿せず、設定の読み込み、日数計算、投稿リクエストの組み立てをテストします。
+
+```sh
+go test ./... -v -race -coverprofile=coverage.out
+go build ./...
+```
+
+テストが成功するとカバレッジが表示され、`coverage.out` に結果が出力されます。 任意で `lefthook install` を実行するとコミット前に Go の lint を実行できます（CI と同じ版の `golangci-lint` が必要です）。手動では `lefthook run pre-commit` を実行します。
+
 ### Goプログラムの実行
 
 ローカルでGoプログラムを実行する場合は、必要な環境変数を設定した上で `main.go` を実行します。
