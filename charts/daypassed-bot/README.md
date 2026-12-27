@@ -13,6 +13,7 @@ A Helm chart for deploying the daypassed-bot as a Kubernetes CronJob.
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
+| automountServiceAccountToken | bool | `false` |  |
 | concurrencyPolicy | string | `"Forbid"` |  |
 | env.customText | string | `"Hello, world!"` |  |
 | env.misskeyHost | string | `"example.tld"` |  |
@@ -29,10 +30,17 @@ A Helm chart for deploying the daypassed-bot as a Kubernetes CronJob.
 | onepassword.itemPath | string | `"vaults/Kubernetes/items/daypassed-bot"` |  |
 | onepassword.itemResourceNameOverride | string | `""` |  |
 | onepassword.tokenFieldInItem | string | `"MK_TOKEN"` |  |
+| podSecurityContext.runAsGroup | int | `65532` |  |
+| podSecurityContext.runAsNonRoot | bool | `true` |  |
+| podSecurityContext.runAsUser | int | `65532` |  |
+| podSecurityContext.seccompProfile.type | string | `"RuntimeDefault"` |  |
 | resources | object | `{}` |  |
 | restartPolicy | string | `"OnFailure"` |  |
 | schedule | string | `"0 0 * * *"` |  |
 | secretTokenKey | string | `"MK_TOKEN"` |  |
+| securityContext.allowPrivilegeEscalation | bool | `false` |  |
+| securityContext.capabilities.drop[0] | string | `"ALL"` |  |
+| securityContext.readOnlyRootFilesystem | bool | `true` |  |
 | tolerations | list | `[]` |  |
 
 ----------------------------------------------
