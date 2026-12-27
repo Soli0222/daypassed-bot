@@ -61,6 +61,8 @@ docker compose run --rm app
 
 Helmチャートを使用してKubernetesクラスタにデプロイできます。
 
+チャート 0.3.0 以降の非 root 設定では、実行ファイルが `/app` にあるイメージが必要です。旧イメージ（1.3.1）は `/root` に置かれているため、新しいイメージの公開を確認してから、チャートと `image.tag` を一緒に更新してください。
+
 1.  `charts/daypassed-bot/values.yaml` を環境に合わせて編集します。主な設定項目は以下の通りです。
     *   `image.repository`: 使用するDockerイメージのリポジトリ (デフォルト: `ghcr.io/soli0222/daypassed-bot`)
     *   `image.tag`: 使用するDockerイメージのタグ
