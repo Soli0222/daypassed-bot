@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2](https://github.com/Soli0222/daypassed-bot/compare/v1.3.1...v1.3.2) (2026-12-27)
+
+
+### バグ修正・依存関係の更新
+
+* harden container and CronJob defaults ([#124](https://github.com/Soli0222/daypassed-bot/issues/124)) ([9931e58](https://github.com/Soli0222/daypassed-bot/commit/9931e58117bdc3b81629ada913a080f645ff89eb))
+
 ## [1.3.1](https://github.com/Soli0222/daypassed-bot/compare/v1.3.0...v1.3.1) (2026-10-16)
 
 
